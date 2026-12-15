@@ -4,6 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WHOSE BAG｜新官網報告</title>
+  <link rel="canonical" href="https://seanliu0214.github.io/WHOSE-BAG-REPORT-SHOWCASE/">
+  <script>
+    (() => {
+      const canonicalUrl = document.querySelector('link[rel="canonical"]').href;
+      if (location.origin + location.pathname !== canonicalUrl) return;
+
+      const measurementId = 'G-3ZQVJQKNFM';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId, {
+        page_location: canonicalUrl,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+      });
+
+      const loader = document.createElement('script');
+      loader.async = true;
+      loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(loader);
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
