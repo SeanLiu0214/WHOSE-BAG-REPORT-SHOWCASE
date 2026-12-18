@@ -1,6 +1,43 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
+  <script>
+    (() => {
+      const canonicalUrl = 'https://seanliu0214.github.io/WHOSE-BAG-REPORT-SHOWCASE/';
+      if (location.origin + location.pathname !== canonicalUrl) return;
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      const loader = document.createElement('script');
+      loader.async = true;
+      loader.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-P4GH5KLX';
+      document.head.append(loader);
+
+      const query = new URLSearchParams(location.search);
+      if (!query.has('gtm_debug') || [...query.keys()].some(key => key !== 'gtm_debug')) return;
+
+      window.dataLayer.push({
+        event: 'wb_analytics_ready',
+        wbPageLocation: canonicalUrl,
+        wbPageReferrer: document.referrer ? new URL(document.referrer).origin : ''
+      });
+      window.dataLayer.push({event: 'wb_page_view'});
+
+      function checkScrollDepth() {
+        const height = document.documentElement.scrollHeight;
+        if (!height || (window.scrollY + window.innerHeight) / height < 0.5) return;
+        window.removeEventListener('scroll', checkScrollDepth);
+        window.removeEventListener('resize', checkScrollDepth);
+        window.dataLayer.push({event: 'wb_scroll_50'});
+      }
+
+      window.addEventListener('load', () => {
+        window.addEventListener('scroll', checkScrollDepth, {passive: true});
+        window.addEventListener('resize', checkScrollDepth);
+        checkScrollDepth();
+      }, {once: true});
+    })();
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WHOSE BAG｜包款型錄與官網展示</title>
@@ -11,6 +48,7 @@
       const canonicalUrl = document.querySelector('link[rel="canonical"]').href;
       if (location.origin + location.pathname !== canonicalUrl) return;
 
+      if (location.search) return;
       const measurementId = 'G-3ZQVJQKNFM';
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
@@ -30,6 +68,7 @@
   <script src="script.js" defer></script>
 </head>
 <body id="top">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4GH5KLX" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="site-header">
     <div class="wrap header-inner">
