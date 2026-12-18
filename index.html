@@ -14,7 +14,7 @@
       document.head.append(loader);
 
       const query = new URLSearchParams(location.search);
-      if (!query.has('gtm_debug') || [...query.keys()].some(key => key !== 'gtm_debug')) return;
+      if ([...query.keys()].some(key => key !== 'gtm_debug')) return;
 
       window.dataLayer.push({
         event: 'wb_analytics_ready',
@@ -43,27 +43,6 @@
   <title>WHOSE BAG｜包款型錄與官網展示</title>
   <meta name="description" content="WHOSE BAG 官網展示版，瀏覽日常包款、精選活動、購物須知與結帳演示。">
   <link rel="canonical" href="https://seanliu0214.github.io/WHOSE-BAG-REPORT-SHOWCASE/">
-  <script>
-    (() => {
-      const canonicalUrl = document.querySelector('link[rel="canonical"]').href;
-      if (location.origin + location.pathname !== canonicalUrl) return;
-
-      if (location.search) return;
-      const measurementId = 'G-3ZQVJQKNFM';
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', measurementId, {
-        page_location: canonicalUrl,
-        page_referrer: document.referrer ? new URL(document.referrer).origin : ''
-      });
-
-      const loader = document.createElement('script');
-      loader.async = true;
-      loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-      document.head.append(loader);
-    })();
-  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
