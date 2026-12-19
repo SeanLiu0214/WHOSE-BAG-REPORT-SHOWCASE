@@ -121,17 +121,7 @@ button:disabled { opacity: .55; cursor: default; }
 }
 .card:hover { border-color: #a9ae9f; box-shadow: 0 .6rem 1.5rem #292e2011; }
 .card-media { margin: 0; }
-.photo {
-  aspect-ratio: 1;
-  background-color: #ded8c8;
-  background-image: url("assets/showcase-bags.png");
-  background-repeat: no-repeat;
-  background-size: 200% 200%;
-}
-.photo-hero { background-position: left top; }
-.photo-crossbody { background-position: right top; }
-.photo-tote { background-position: left bottom; }
-.photo-backpack { background-position: right bottom; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background-color: #ded8c8; }
 .photo-caption { padding: .4rem .2rem 0; justify-content: flex-end; }
 .card-content { display: flex; flex-direction: column; flex: 1; padding: .85rem .75rem .75rem; }
 .card .kicker { font-size: .73rem; margin-bottom: .4rem; letter-spacing: .04em; }
